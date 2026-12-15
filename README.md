@@ -10,6 +10,8 @@ A free agent skill that lets **Claude Code** or **Codex** make short videos with
 The skill uses the official [WaveSpeed CLI](https://github.com/WaveSpeedAI/wavespeed-cli) with **your own API key** (pay-as-you-go, no subscription). It:
 
 - supports **text → video** and **image → video** (optional last frame)
+- **rewrites your idea into an H3-friendly prompt** (structure, camera, no garbled on-screen text) — based on MiniMax's official H3 prompt guide plus real test runs
+- ships **ready-made templates**: product hero shot, product in use, cinematic camera move, short-form B-roll, animate a photo
 - shows the **estimated cost before generating** and waits for your OK
 - **downloads the result** to `./h3-lite-output/` and saves a JSON sidecar with the exact prompt and settings, so anyone can reproduce it
 
@@ -60,6 +62,16 @@ Then start a new session and ask for a video. On first use the skill checks for 
 > **Disclosure:** the first link is an affiliate link. If you sign up through it, I earn a commission from WaveSpeed on your top-ups, at no extra cost to you. The skill works the same either way.
 
 Then run `wavespeed login` and paste your key into the CLI prompt (never into the chat).
+
+## Commercial use
+
+Checked 2026-12-16, not legal advice:
+
+- **WaveSpeed terms:** you own your outputs; you must also follow the model provider's terms. Outputs may not be copyrightable, and similar outputs can be generated for others.
+- **MiniMax API terms:** you keep ownership of generated content; commercial use isn't prohibited. If you publish or offer it to the public, **mark it clearly as AI-generated**.
+- H3-Lite is API-only. The regional limits of the open-weights *MiniMax H3 Community License* (excluding the US/EU/UK/KR) apply to self-hosting the open model, not to this API.
+
+Sources: [WaveSpeed Terms](https://wavespeed.ai/terms-of-service) · [MiniMax Open Platform Terms](https://platform.minimax.io/protocol/terms-of-service)
 
 ## Privacy & safety
 

@@ -10,6 +10,8 @@
 它透過 WaveSpeed 官方 CLI 呼叫 API，用的是**你自己的 API 金鑰**（用多少付多少，沒有月費）。功能：
 
 - **文字轉影片**、**圖片轉影片**（可另外指定最後一格畫面）
+- **自動優化提示詞**：照 MiniMax 官方 H3 提示詞指南和實測經驗改寫（結構、運鏡、避免畫面出現亂碼文字）
+- **內建商用範本**：商品主視覺、商品使用情境、電影運鏡、短影音素材、讓照片動起來
 - **生成前先顯示預估費用**，你同意才開始
 - **自動下載**到 `./h3-lite-output/`，並存一份記錄提示詞和參數的 JSON，任何人都能重現同樣的結果
 
@@ -60,6 +62,16 @@ cp -r h3-lite-video-skill/skills/h3-lite-video ~/.claude/skills/
 > **揭露：** 第一個是聯盟推薦連結。透過它註冊，你之後儲值時 WaveSpeed 會付我佣金，你不用多付任何錢。用哪個連結註冊，Skill 的功能都一樣。
 
 註冊後執行 `wavespeed login`，把金鑰貼進 CLI 的提示（不要貼到對話裡）。
+
+## 商用授權
+
+2026-12-16 查證，非法律意見：
+
+- **WaveSpeed 條款：** 生成結果歸你所有，但也要遵守模型原廠的條款；AI 生成的內容不一定受著作權保護，別人也可能生成相似的結果。
+- **MiniMax API 條款：** 生成內容的所有權歸你，沒有禁止商用；公開發布或提供給大眾時，**要明顯標示是 AI 生成**。
+- H3-Lite 只能透過 API 使用。開源權重版「MiniMax H3 Community License」排除美國、歐盟、英國、韓國的限制，是針對自己架設開源模型，不適用於這個 API。
+
+來源：[WaveSpeed 條款](https://wavespeed.ai/terms-of-service)・[MiniMax 開放平台條款](https://platform.minimax.io/protocol/terms-of-service)
 
 ## 隱私與安全
 

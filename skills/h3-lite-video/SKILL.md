@@ -51,8 +51,12 @@ Never ask the user to paste their API key into the chat, never print it, and nev
 
 1. Pick the mode: an image path or URL given → image→video; otherwise text→video.
    - Local image: pass it as `-i image=@./path/to/file.png` (the CLI uploads it). A URL is passed as `-i image=https://…`.
-2. Fill in settings. Defaults: `768p`, `5` s, and for text→video `16:9` — but use `9:16` when the user mentions Shorts, Reels, TikTok, vertical or 直式.
-3. Write the prompt. If the user's idea is short, expand it into one clear English or Chinese paragraph covering: subject, action, setting, camera movement, lighting and style. Keep the user's intent; do not add real people's names or logos. Show the final prompt to the user.
+2. Fill in settings. Always use `768p` unless the user explicitly asks for 480p. Defaults: `5` s, and for text→video `16:9` — but use `9:16` when the user mentions Shorts, Reels, TikTok, vertical or 直式.
+3. Write the prompt:
+   - If the request is a product ad, product demo, cinematic shot, short-form B-roll, or "animate this photo", start from the matching template in `references/templates.md`.
+   - Always optimise the prompt with the rules in `references/prompt-guide.md` (structure, no on-screen text, one camera move, props attached to hands, motion-only for image→video).
+   - Keep the user's intent; never add real people's names, brands or logos. Show the final prompt to the user.
+   - If the user says "use my prompt as is", skip the rewrite but still add the no-text guard line.
 4. Get the price without charging:
    ```
    wavespeed price minimax/h3-lite/text-to-video -i resolution=768p -i duration=5 -i aspect_ratio=9:16 -p "<prompt>"
@@ -92,4 +96,5 @@ Use a short ASCII `<short-name>` from the idea (e.g. `lighthouse-dusk`). Generat
 
 - Do not generate videos of identifiable real people without their consent, or anything meant to deceive (WaveSpeed's terms forbid deepfakes and require consent for real likenesses).
 - When the user publishes the video, suggest labelling it as AI-generated.
-- Commercial use of outputs depends on the model provider's licence and WaveSpeed's terms; point the user to them if they ask.
+- Commercial use (checked 2026-12-16): WaveSpeed's terms say the customer owns the outputs and must follow the model provider's terms; MiniMax's API terms let users keep ownership of generated content and do not forbid commercial use, but require a prominent mark that the content is AI-generated when it is offered to the public. Neither says "ads are allowed" in so many words, and AI output may not be protected by copyright. Tell the user this if they ask, link https://wavespeed.ai/terms-of-service and https://platform.minimax.io/protocol/terms-of-service, and say it is not legal advice.
+- H3-Lite is a hosted model; the regional limits of the open-weights "MiniMax H3 Community License" do not apply to API use.
