@@ -1,0 +1,20 @@
+# secrets
+.env
+.env.*
+*.key
+*token*
+*secret*
+client_secret*.json
+service-account*.json
+cookies*.txt
+# outputs
+h3-lite-output/
+*.mp4
+*.mov
+*.webm
+# tooling
+node_modules/
+.venv/
+__pycache__/
+.DS_Store
+Thumbs.db
