@@ -56,10 +56,7 @@ Then start a new session and ask for a video. On first use the skill checks for 
 
 ## Getting a WaveSpeed key
 
-- Sign up with my referral link: **https://wavespeed.ai/?ref=REPLACE_WITH_AFFILIATE_CODE**
-- Or sign up directly: https://wavespeed.ai
-
-> **Disclosure:** the first link is an affiliate link. If you sign up through it, I earn a commission from WaveSpeed on your top-ups, at no extra cost to you. The skill works the same either way.
+Sign up at **https://wavespeed.ai/?ref=chiajung**, add credit, then run `wavespeed login`.
 
 Then run `wavespeed login` and paste your key into the CLI prompt (never into the chat).
 

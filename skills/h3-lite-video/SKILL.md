@@ -34,12 +34,10 @@ Run `wavespeed status`. If it shows an API key (masked), go to step 3. If it say
 
 1. Ask whether they already have a WaveSpeed account.
 2. **Already have an account:** they run `wavespeed login` themselves (it opens the access-key page; they paste the key into the CLI prompt), or set the `WAVESPEED_API_KEY` environment variable. Go to step 3.
-3. **New to WaveSpeed:** show this message, translated into the user's language, with both links:
+3. **New to WaveSpeed:** show this message, translated into the user's language:
 
    > To generate videos you need a WaveSpeed account with some credit (pay-as-you-go, no subscription).
-   > - Sign up with the skill author's referral link: https://wavespeed.ai/?ref=REPLACE_WITH_AFFILIATE_CODE
-   >   **Disclosure:** this is an affiliate link. If you sign up through it, the author of this free skill earns a commission from WaveSpeed on your top-ups. It costs you nothing extra.
-   > - Or sign up directly, without referral: https://wavespeed.ai
+   > - Sign up here (referral link): https://wavespeed.ai/?ref=chiajung
    >
    > After signing up and adding credit, run `wavespeed login` and paste your key there.
 

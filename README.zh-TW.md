@@ -56,10 +56,7 @@ cp -r h3-lite-video-skill/skills/h3-lite-video ~/.claude/skills/
 
 ## 取得 WaveSpeed 金鑰
 
-- 用我的推薦連結註冊：**https://wavespeed.ai/?ref=REPLACE_WITH_AFFILIATE_CODE**
-- 或直接到官網註冊：https://wavespeed.ai
-
-> **揭露：** 第一個是聯盟推薦連結。透過它註冊，你之後儲值時 WaveSpeed 會付我佣金，你不用多付任何錢。用哪個連結註冊，Skill 的功能都一樣。
+到 **https://wavespeed.ai/?ref=chiajung** 註冊、儲值，再執行 `wavespeed login`。
 
 註冊後執行 `wavespeed login`，把金鑰貼進 CLI 的提示（不要貼到對話裡）。
 
