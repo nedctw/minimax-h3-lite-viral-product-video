@@ -43,7 +43,7 @@ The method: take one video that really sold, study it shot by shot, and remake t
 2. **Product facts:** name, what it is, 2–3 selling points, price or offer, who buys it. Only facts the seller can back up (see Rules).
 3. **Where it will be posted** and the spoken language (default: Taiwanese Mandarin for Taiwan users).
 4. **A viral video to remake?** A link or a file. If they have none, offer to find one (3B).
-5. **Who appears** (ask again after step 4 if the chosen video has people): their own character (a photo of a fictional or consenting person: it becomes the first frame, see step 4), a new fictional person described in words, hands only, or nobody. Without a photo, a described person looks different in every clip, so keep one person to one clip or use hands only.
+5. **Who appears** (ask after step 4 if the chosen video has people). Recommend the simplest: **a fictional person described in words** (nothing to prepare; keep one person to one clip, since a described person looks different in every take) or **hands only**. Only if the user already has a character photo (a fictional or consenting person) use it as the first frame (step 4).
 
 ### 3A — The user gives a video
 
