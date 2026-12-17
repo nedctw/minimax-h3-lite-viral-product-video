@@ -11,7 +11,7 @@ Reply in the user's language. Do one step at a time and wait for the user betwee
 
 ## What it costs
 
-H3-Lite image→video, 768p, list price **$0.04 per second** (checked 2026-12-18 with `wavespeed price`): an 8 s clip ≈ $0.32, a 15 s video ≈ $0.60, a 30 s video (two clips) ≈ $1.20. For the comparison with other models see `references/costs.md`. Always quote the real price with `wavespeed price` before generating (step 5).
+H3-Lite image→video, 768p, list price **$0.04 per second** (checked 2026-12-18 with `wavespeed price`): an 8 s clip ≈ $0.32, a 15 s video ≈ $0.60, a 30 s video (two clips) ≈ $1.20. For the comparison with other models see `references/costs.md`. **Pay for the content, not the length:** many chart-topping videos say everything in the first 7–8 s and then replay that part to fill 15 s. Generate only the 8 s ($0.32) and build the replay in post for free (step 7); a 15 s video without replay costs $0.60. Always quote the real price with `wavespeed price` before generating (step 5).
 
 ## Step 1 — Tools
 
@@ -75,6 +75,8 @@ Write the prompt with `references/remake-prompt.md`: one sectioned prompt per cl
   ```
 - Shot 1 is a scene (a desk, a hand, a kitchen): make the opening frame from the product photo with an image-edit model, then check the product still looks right (label, colour, shape) before using it. Quote first: `wavespeed price microsoft/mai-image-2.7/edit …` (about $0.035 on 2026-12-18; run `wavespeed run microsoft/mai-image-2.7/edit -h` for its inputs).
 - The product is generic and needs no exact look (a plain screen protector, a cable): text→video with no picture is fine (`minimax/h3-lite/text-to-video -i aspect_ratio=9:16`).
+
+**Plan for the replay.** When the original replays its first half, or when the user wants a 14–15 s video on a small budget, generate only the part with the voice (7–8 s) and replay it in step 7. Tell the user the saving when quoting.
 
 A video longer than 15 s is two clips; clip 2 starts from the last frame of clip 1 (`ffmpeg -y -sseof -0.1 -i clip1.mp4 -frames:v 1 first2.png`) or from its own prepared picture.
 

@@ -18,3 +18,5 @@ What to tell the user:
 - Do not call H3-Lite "the cheapest"; say "the cheapest of the models that talk".
 
 Typical video costs on H3-Lite 768p ($0.04/s): 8 s $0.32 · 15 s $0.60 · 30 s $1.20, plus any retakes.
+
+**Replay trick:** a 15 s TikTok Shop video often says everything in its first 7–8 s and then replays it. Generating 8 s and replaying it in post gives a 14.9 s video for $0.32 instead of $0.60. Tested on a remake of a Spanish chart-topping privacy screen protector video (2026-12-18): one take, cuts exactly where written, $0.32 in all.
