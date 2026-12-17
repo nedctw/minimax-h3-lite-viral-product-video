@@ -83,7 +83,7 @@ A video longer than 15 s is two clips; clip 2 starts from the last frame of clip
 For each clip:
 
 ```
-wavespeed price minimax/h3-lite/image-to-video -i resolution=768p -i duration=<s> -p "<prompt>"
+wavespeed price minimax/h3-lite/image-to-video -i resolution=768p -i duration=<s> -p "price check"
 ```
 
 Show the total and one line of comparison from `references/costs.md` (for example "the same 15 s on Sora 2 would be about $1.50"). Ask for a yes before generating. If a take is bad, each retake costs the same again: say so.
@@ -91,10 +91,12 @@ Show the total and one line of comparison from `references/costs.md` (for exampl
 ## Step 6 — Generate
 
 ```
-wavespeed run minimax/h3-lite/image-to-video -p "<prompt>" -i image=@./first1.png -i resolution=768p -i duration=<s> --download "./product-video/<name>-clip1.{ext}" --json
+wavespeed run minimax/h3-lite/image-to-video --input-file clip1.json -i image=@./first1.png --json > clip1.result.json
 ```
 
-It uploads the image, waits (usually under a minute) and downloads the MP4. Look at frames of every clip before going on (`ffmpeg -y -i clip1.mp4 -vf fps=2,scale=270:-1,tile=4x4 sheet1.png`, then view the image): product still recognisable, hands natural, no garbled text. If something is badly wrong, tell the user what and offer one retake with a fixed prompt; do not retry automatically.
+Put the prompt and settings in `clip1.json`, written as UTF-8 (`{"prompt": "<the whole sectioned prompt>", "resolution": "768p", "duration": 8}`; for text→video add `"aspect_ratio": "9:16"`). **Never pass the sectioned prompt with `-p`**: on Windows, `wavespeed.cmd` cuts an argument at its first line break and drops every option after it, so the model gets only `summary:` at the default 16:9 and 5 s, and the run is still charged. Then download the video from the URL in `clip1.result.json` (`curl -L -o clip1.mp4 <url>`) and check it is 9:16 and the right length with `ffprobe` before anything else.
+
+It uploads the image and waits (usually under a minute). Look at frames of every clip before going on (`ffmpeg -y -i clip1.mp4 -vf fps=2,scale=270:-1,tile=4x4 sheet1.png`, then view the image): product still recognisable, hands natural, no garbled text. If something is badly wrong, tell the user what and offer one retake with a fixed prompt; do not retry automatically.
 
 ## Step 7 — Finish with ffmpeg
 
