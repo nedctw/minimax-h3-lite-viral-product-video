@@ -28,6 +28,8 @@ Run `wavespeed --version`. If the command is missing, ask the user before instal
 - macOS / Linux without Node: `curl -fsSL https://raw.githubusercontent.com/WaveSpeedAI/wavespeed-cli/main/install.sh | bash`
 - Windows PowerShell without Node: `irm https://raw.githubusercontent.com/WaveSpeedAI/wavespeed-cli/main/install.ps1 | iex`
 
+**Windows PowerShell:** the default execution policy blocks the `wavespeed.ps1` shim that npm installs, so a bare `wavespeed …` fails with "running scripts is disabled". Call `wavespeed.cmd …` instead in every command below (do not change the user's execution policy).
+
 ## Step 2 — API key set?
 
 Run `wavespeed status`. If it shows an API key (masked), go to step 3. If it says the key is "not set":
