@@ -1,11 +1,11 @@
 ---
 name: product-video
-description: Remake a viral product-selling short video (帶貨短影音) with the user's own product, shot by shot — the same beats, timing and hook as a real chart-topping TikTok Shop video, with new lines in the user's language. Finds a #1-ranked video in the product's category from an open dataset when the user has none, breaks it down frame by frame, writes a sectioned H3-Lite prompt, generates through the official WaveSpeed CLI on the user's own key (talking, with sound, about 2.5–3.5× cheaper than Sora 2, Veo 3.1 or Kling for the same length), then adds the title, jumping captions, cart arrow, call to action and AI label with ffmpeg. Use when the user asks for 帶貨影片 / 帶貨短影音 / 復刻爆款 / 模仿這支爆款 / 商品影片 / 蝦皮影片 / TikTok Shop 影片 / 抖音帶貨 / product video / UGC ad / remake this viral video.
+description: Teach and do the remake of an overseas viral product-selling video (復刻海外爆款帶貨影片) for the user's own product and home market — the same beats, timing and hook as a video that topped TikTok Shop sales in another country, localised into the user's language, currency and everyday settings. Finds a #1-ranked video in the product's category from an open dataset covering 15 markets (or uses a TikTok, Douyin or Reels link the user gives), breaks it down frame by frame, writes a sectioned H3-Lite prompt, generates through the official WaveSpeed CLI on the user's own key (talking, with sound, about 2.5–3.5× cheaper than Sora 2, Veo 3.1 or Kling for the same length), then adds the title, jumping captions, cart arrow, call to action and AI label with ffmpeg. Use when the user asks for 復刻海外爆款 / 復刻爆款 / 模仿這支爆款 / 帶貨影片 / 帶貨短影音 / 抖音帶貨 / 蝦皮影片 / TikTok Shop 影片 / 商品影片 / product video / UGC ad / remake this viral video.
 ---
 
-# Product video (帶貨短影音)
+# Remake an overseas viral product video (復刻海外爆款帶貨影片)
 
-Take a product-selling video that really sold, study it shot by shot, and remake it as a 9:16 video of 8–30 seconds for the user's product: the same beats and timing, new lines in Taiwanese Mandarin (or another language), the same kind of captions and call to action. Copy the structure, never the content. Generation runs on MiniMax H3-Lite through the official WaveSpeed CLI; the user pays WaveSpeed directly with their own key, and this skill never handles keys or money.
+Take a product-selling video that really sold in another market, study it shot by shot, and remake it for the user's own market as a 9:16 video of 8–30 seconds for the user's product: the same beats and timing, new lines in Taiwanese Mandarin (or another language), the same kind of captions and call to action. Copy the structure, never the content. Generation runs on MiniMax H3-Lite through the official WaveSpeed CLI; the user pays WaveSpeed directly with their own key, and this skill never handles keys or money.
 
 Reply in the user's language. Do one step at a time and wait for the user between steps that need their input.
 
@@ -62,7 +62,7 @@ Each line is one video with `category` (e.g. `phones-electronics`, `kitchenware`
 
 Follow `references/analyze-reference.md`: get the file (downloading needs the user's OK; the reference is only studied, never reused), find the cuts, view frames at about 6 per second, zoom into small actions, and write the beats table: time, camera, action and **why it happens**, on-screen text, sound. Note the post-production too: title, caption style, arrows, call to action, music, and whether the second half replays the first.
 
-Then map every row to the user's product: same beat, same timing, a new action that makes the same point with their product, new lines in their language. Show both tables and change them until the user is happy.
+Then map every row to the user's product and market: same beat, same timing, a new action that makes the same point with their product, new lines written fresh in their language (not a translation of the original's words). Localise what viewers would notice: currency and price (NT$ for Taiwan), places (MRT, convenience store, scooter instead of a subway, a 7-Eleven, a car), and how people talk (short, casual, Taiwanese particles like 欸、超、喔 where natural). Show both tables and change them until the user is happy.
 
 Write the prompt with `references/remake-prompt.md`: one sectioned prompt per clip, a `[Shot N] At 00:0X.000` line per beat, spoken lines word for word.
 
