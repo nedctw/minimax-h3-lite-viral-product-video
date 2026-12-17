@@ -1,11 +1,11 @@
 ---
 name: product-video
-description: Make a short product-selling video (帶貨短影音) for TikTok Shop, Shopee, Reels or Shorts from the user's own product photo, modelled on the formats that top TikTok Shop charts, or on a viral video the user points to. Generates with MiniMax H3-Lite through the official WaveSpeed CLI on the user's own key (talking, with sound, about 2.5–3.5× cheaper than Sora 2, Veo 3.1 or Kling for the same length), then adds captions and an AI label with ffmpeg. Use when the user asks for 帶貨影片 / 帶貨短影音 / 商品影片 / 蝦皮影片 / TikTok Shop 影片 / 模仿這支爆款 / 產品短片 / product video / UGC ad / make a video to sell this.
+description: Remake a viral product-selling short video (帶貨短影音) with the user's own product, shot by shot — the same beats, timing and hook as a real chart-topping TikTok Shop video, with new lines in the user's language. Finds a #1-ranked video in the product's category from an open dataset when the user has none, breaks it down frame by frame, writes a sectioned H3-Lite prompt, generates through the official WaveSpeed CLI on the user's own key (talking, with sound, about 2.5–3.5× cheaper than Sora 2, Veo 3.1 or Kling for the same length), then adds the title, jumping captions, cart arrow, call to action and AI label with ffmpeg. Use when the user asks for 帶貨影片 / 帶貨短影音 / 復刻爆款 / 模仿這支爆款 / 商品影片 / 蝦皮影片 / TikTok Shop 影片 / 抖音帶貨 / product video / UGC ad / remake this viral video.
 ---
 
 # Product video (帶貨短影音)
 
-Turn one product photo into a 9:16 selling video of 8–30 seconds: hands or an AI presenter demonstrate the product, a short Taiwanese-Mandarin (or other) voice line sells it, big captions carry the key points. Generation runs on MiniMax H3-Lite through the official WaveSpeed CLI; the user pays WaveSpeed directly with their own key, and this skill never handles keys or money.
+Take a product-selling video that really sold, study it shot by shot, and remake it as a 9:16 video of 8–30 seconds for the user's product: the same beats and timing, new lines in Taiwanese Mandarin (or another language), the same kind of captions and call to action. Copy the structure, never the content. Generation runs on MiniMax H3-Lite through the official WaveSpeed CLI; the user pays WaveSpeed directly with their own key, and this skill never handles keys or money.
 
 Reply in the user's language. Do one step at a time and wait for the user between steps that need their input.
 
@@ -19,7 +19,7 @@ Check each and install only after the user says yes:
 
 - `wavespeed --version` → missing: `npm install -g @wavespeed/cli` (Node 18+). Other installers: https://wavespeed.ai/cli
 - `ffmpeg -version` and `ffprobe -version` → missing: Windows `winget install Gyan.FFmpeg`, macOS `brew install ffmpeg`, Linux the distro package.
-- Only if the user will give a video link (step 3A): `yt-dlp --version` → `pip install yt-dlp` or `winget install yt-dlp`.
+- `yt-dlp --version` (to fetch the video to remake) → `pip install yt-dlp`, Windows `winget install yt-dlp`, macOS `brew install yt-dlp`.
 
 **Windows PowerShell:** the default execution policy blocks the `wavespeed.ps1` shim that npm installs, so a bare `wavespeed …` fails with "running scripts is disabled". Use `wavespeed.cmd …` in every command below. Do not change the user's execution policy.
 
@@ -35,40 +35,47 @@ Run `wavespeed status`. If no key is set:
 
 Never ask the user to paste the key into the chat, never print it, never write it into a project file. Re-run `wavespeed status` to confirm.
 
-## Step 3 — Collect the product and pick the format
+## Step 3 — Pick the viral video to remake
 
-Ask in one message:
+The method: take one video that really sold, study it shot by shot, and remake the same structure with the user's product. Ask in one message:
 
-1. **Product photo(s):** 1–3 clear photos, product fully visible, plain background is best. The first photo becomes the video's first frame, so the real product (label, colour, shape) is on screen from frame one.
+1. **Product photo(s):** 1–3 clear photos, product fully visible.
 2. **Product facts:** name, what it is, 2–3 selling points, price or offer, who buys it. Only facts the seller can back up (see Rules).
-3. **Where it will be posted** (TikTok Shop, Shopee, Reels, Shorts) and the spoken language (default: Taiwanese Mandarin for Taiwan users).
-4. **Presenter:** hands only (recommended: the most common format among chart-topping videos, and no face to keep consistent) or an AI-generated presenter (a fictional person; never a real person without their consent).
-5. **A viral video to imitate?** A link or a file, or none.
+3. **Where it will be posted** and the spoken language (default: Taiwanese Mandarin for Taiwan users).
+4. **A viral video to remake?** A link or a file. If they have none, offer to find one (3B).
 
-Then go to 3A (they gave a video) or 3B (no video).
+### 3A — The user gives a video
 
-### 3A — Imitate a video the user gives
+Go to step 4.
 
-Follow `references/analyze-reference.md`: get the file (downloading needs the user's OK; the reference is only studied, never reused), find the cuts, look at frames at about 6 per second, and write the beats table: time, camera, action and **why it happens**, on-screen text, sound. Show the table to the user before writing prompts.
+### 3B — Find a chart-topping video for this product
 
-Copy the structure (order of beats, timing, camera, the hook's idea), not the content: write new lines, use the user's product, never reuse the original's footage, voice, music, people or brand.
+Use the open dataset *Awesome TikTok Shop Video Prompts* by Clipcat (CC BY 4.0): every entry is a video that was the week's #1 seller video in its category in one of 15 markets. Fetch the data file (public, no account):
 
-### 3B — No video: pick a proven format
+```
+curl -L -o viral.jsonl https://raw.githubusercontent.com/Clipcat-ai/awesome-tiktok-shop-video-prompts/main/data/prompts.jsonl
+```
 
-Show the 5 formats in `references/formats.md` (each with its share of 647 chart-topping TikTok Shop videos) and recommend one for this product. Use its beat template.
+Each line is one video with `category` (e.g. `phones-electronics`, `kitchenware`, `beauty-personal-care`, `home-supplies`), `duration_sec`, `video_type`, `hook`, `presenter` (`real-person`, `hands-only`, `no-person`), `voiceover`, `hook_line` (English), `pain_point` and `source` (the TikTok link). Filter for the user's category, 15 s or shorter (one H3-Lite clip), and prefer `hands-only` or `no-person` (no face to keep consistent). Show 3 candidates: link, length, type, hook and the opening line in the user's language. The user opens the links and picks one. Credit the dataset if the user publishes the analysis. If nothing fits, use one of the five beat templates in `references/formats.md` instead of a video, and skip step 4's breakdown.
 
-## Step 4 — Write the plan
+## Step 4 — Break it down shot by shot
 
-1. **Segments:** H3-Lite makes 4–15 s per clip. A video up to 15 s is one clip; 16–30 s is two clips joined at a natural cut.
-2. **First frames:** clip 1 starts on the product photo. Make it 9:16 without stretching (blurred fill):
-   ```
-   ffmpeg -y -i product.jpg -filter_complex "[0]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5[bg];[0]scale=1080:1920:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2" -frames:v 1 first1.png
-   ```
-   For clip 2, use the second product photo prepared the same way, or the last frame of clip 1 for a continuous shot (`ffmpeg -y -sseof -0.1 -i clip1.mp4 -frames:v 1 first2.png`).
-3. **Prompts:** one prompt per clip, written with `references/prompt-guide.md`. Image→video: describe the motion only, not the picture. One `[Shot N] At 00:0X.000, …` line per beat, matching the beats table. Hands holding or touching the product, slow and simple motion, product label kept facing the camera and mostly still (moving labels blur). The spoken line, word for word in the target language, in the format the guide gives; about 3–4 Chinese characters per second of speech. End with the guard line: `No text, captions, logos, watermarks or brand marks anywhere on screen.`
-4. **Captions:** 2–5 short caption lines (≤ 12 characters each in Chinese) with their times: the hook, the selling points, the price or offer. These are added in step 7, not generated.
+Follow `references/analyze-reference.md`: get the file (downloading needs the user's OK; the reference is only studied, never reused), find the cuts, view frames at about 6 per second, zoom into small actions, and write the beats table: time, camera, action and **why it happens**, on-screen text, sound. Note the post-production too: title, caption style, arrows, call to action, music, and whether the second half replays the first.
 
-Show the user the plan: beats, prompts, captions. Change it until they are happy.
+Then map every row to the user's product: same beat, same timing, a new action that makes the same point with their product, new lines in their language. Show both tables and change them until the user is happy.
+
+Write the prompt with `references/remake-prompt.md`: one sectioned prompt per clip, a `[Shot N] At 00:0X.000` line per beat, spoken lines word for word.
+
+**First frame.** H3-Lite on WaveSpeed takes one picture as the first frame (no extra reference pictures, no voice reference), so the first frame decides how the product looks:
+
+- Shot 1 is the product itself: use the product photo, made 9:16 without stretching:
+  ```
+  ffmpeg -y -i product.jpg -filter_complex "[0]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:5[bg];[0]scale=1080:1920:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2" -frames:v 1 first1.png
+  ```
+- Shot 1 is a scene (a desk, a hand, a kitchen): make the opening frame from the product photo with an image-edit model, then check the product still looks right (label, colour, shape) before using it. Quote first: `wavespeed price microsoft/mai-image-2.7/edit …` (about $0.035 on 2026-12-18; run `wavespeed run microsoft/mai-image-2.7/edit -h` for its inputs).
+- The product is generic and needs no exact look (a plain screen protector, a cable): text→video with no picture is fine (`minimax/h3-lite/text-to-video -i aspect_ratio=9:16`).
+
+A video longer than 15 s is two clips; clip 2 starts from the last frame of clip 1 (`ffmpeg -y -sseof -0.1 -i clip1.mp4 -frames:v 1 first2.png`) or from its own prepared picture.
 
 ## Step 5 — Quote and confirm
 
@@ -91,7 +98,11 @@ It uploads the image, waits (usually under a minute) and downloads the MP4. Look
 ## Step 7 — Finish with ffmpeg
 
 1. **Join** clips (if two): write `list.txt` with `file 'clip1.mp4'` / `file 'clip2.mp4'` and run `ffmpeg -y -f concat -safe 0 -i list.txt -c copy joined.mp4`. If they differ in format, re-encode instead of `-c copy`.
-2. **Captions and the AI label:** write one `captions.ass` file (big bold captions above the platform's bottom buttons, plus a small "AI 生成" box top right for the whole video), then burn it in with `ffmpeg -y -i joined.mp4 -vf "ass=captions.ass" -c:a copy captioned.mp4`. One file avoids font-path escaping problems on Windows.
+2. **Overlays, copied from the original's style:** write one `post.ass` file and burn it in. One file avoids font-path escaping problems on Windows. It holds:
+   - a **title** at the top while the product is introduced;
+   - **captions that jump chunk by chunk with the voice** (2–5 characters each, big yellow with a dark outline, mid-screen like TikTok Shop videos). Time each chunk: find when each line starts and ends by listening, or split the line's slot by character count;
+   - the **call to action** near the end ("點下方購物車" / "tap the cart below") with a **red arrow bobbing** toward the platform's cart button;
+   - a small **"AI 生成" label** for the whole video.
    ```
    [Script Info]
    ScriptType: v4.00+
@@ -100,18 +111,30 @@ It uploads the image, waits (usually under a minute) and downloads the MP4. Look
 
    [V4+ Styles]
    Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-   Style: Cap,<font>,110,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,8,0,2,60,60,380,1
-   Style: AI,<font>,44,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,3,10,0,9,40,40,60,1
+   Style: Title,<font>,92,&H00FFC878,&H00FFFFFF,&H005A2814,&H00000000,-1,0,0,0,100,100,0,0,1,8,0,8,40,40,260,1
+   Style: Cap,<font>,112,&H0028E1FF,&H00FFFFFF,&H00191919,&H00000000,-1,0,0,0,100,100,0,0,1,9,0,5,40,40,0,1
+   Style: CTA,<font>,88,&H00FFC878,&H00FFFFFF,&H005A2814,&H00000000,-1,0,0,0,100,100,0,0,1,8,0,8,40,40,300,1
+   Style: Arrow,<font>,20,&H001414EB,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,4,0,7,0,0,0,1
+   Style: AI,<font>,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,3,10,0,3,40,40,40,1
 
    [Events]
    Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
    Dialogue: 0,0:00:00.00,9:59:59.00,AI,,0,0,0,,AI 生成
-   Dialogue: 0,0:00:00.00,0:00:02.00,Cap,,0,0,0,,<caption 1>
-   Dialogue: 0,0:00:02.00,0:00:05.00,Cap,,0,0,0,,<caption 2>
+   Dialogue: 0,0:00:00.00,0:00:03.00,Title,,0,0,0,,<title>
+   Dialogue: 0,0:00:00.00,0:00:00.70,Cap,,0,0,0,,{\pos(540,1110)}<chunk 1>
+   Dialogue: 0,0:00:00.70,0:00:01.30,Cap,,0,0,0,,{\pos(540,1110)}<chunk 2>
+   Dialogue: 0,0:00:11.80,0:00:15.00,CTA,,0,0,0,,點下方購物車\N帶一組回家！
+   Dialogue: 1,0:00:11.80,0:00:12.20,Arrow,,0,0,0,,{\move(150,1560,150,1600)\p1}m 0 0 l 100 0 l 100 70 l 150 70 l 50 170 l -50 70 l 0 70{\p0}
+   Dialogue: 1,0:00:12.20,0:00:12.60,Arrow,,0,0,0,,{\move(150,1600,150,1560)\p1}m 0 0 l 100 0 l 100 70 l 150 70 l 50 170 l -50 70 l 0 70{\p0}
    ```
-   `<font>` with Chinese glyphs: Windows `Microsoft JhengHei`, macOS `PingFang TC`, Linux `Noto Sans CJK TC`. Save the file as UTF-8. Look at one frame afterwards to check the captions are readable and not under the platform's buttons.
+   (Repeat the two arrow lines, alternating, until the end. The arrow points down; move it with the `\move` x and y to sit over the platform's cart button. Colours are `&HBBGGRR`.) `<font>` with Chinese glyphs: Windows `Microsoft JhengHei`, macOS `PingFang TC`, Linux `Noto Sans CJK TC`. Save as UTF-8.
+   ```
+   ffmpeg -y -i joined.mp4 -vf "scale=1080:1920,ass=post.ass" -c:a copy captioned.mp4
+   ```
+   **If the original replays its first half** (common in short TikTok Shop videos, to fill 15 s), do the same in the same command: `-filter_complex "[0:v]trim=0:<A>,setpts=PTS-STARTPTS[a];[0:v]trim=0:<R>,setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1,scale=1080:1920,ass=post.ass[v];[0:a]atrim=0:<A>,asetpts=PTS-STARTPTS,apad=whole_dur=<A+R>[aud]" -map "[v]" -map "[aud]" -c:v libx264 -crf 18 -c:a aac captioned.mp4`, where `<A>` is where the voice ends and `<R>` the length replayed; music (item 4) then fills the quiet replay.
+   Look at a frame during the captions and one during the call to action: readable, not under the platform's buttons.
 3. **Loudness:** H3-Lite audio is often very loud. Normalise for phones: `ffmpeg -y -i captioned.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 final.mp4`.
-4. **Music:** H3-Lite already adds sound. If the user wants their own music track, mix it under the voice; never pull music from the reference video or random sites.
+4. **Music:** the prompt asks H3-Lite for no music, so the voice stays clean. If the original has music, ask the user for a track they have the rights to (or the platform's own music library when posting) and mix it under the voice, as loud as the original has it; never pull music from the reference video or random sites. Normalise loudness after mixing.
 
 ## Step 8 — Hand over
 
