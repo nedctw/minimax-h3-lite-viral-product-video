@@ -88,7 +88,7 @@ For each clip:
 wavespeed price minimax/h3-lite/image-to-video -i resolution=768p -i duration=<s> -p "price check"
 ```
 
-Show the total and one line of comparison from `references/costs.md` (for example "the same 15 s on Sora 2 would be about $1.50"). Ask for a yes before generating. If a take is bad, each retake costs the same again: say so.
+Show the total and one line of comparison from `references/costs.md` (if the user mentions Higgsfield, use its Higgsfield section) (for example "the same 15 s on Sora 2 would be about $1.50"). Ask for a yes before generating. If a take is bad, each retake costs the same again: say so.
 
 ## Step 6 — Generate
 
