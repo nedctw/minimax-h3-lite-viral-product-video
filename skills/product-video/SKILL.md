@@ -91,11 +91,25 @@ It uploads the image, waits (usually under a minute) and downloads the MP4. Look
 ## Step 7 — Finish with ffmpeg
 
 1. **Join** clips (if two): write `list.txt` with `file 'clip1.mp4'` / `file 'clip2.mp4'` and run `ffmpeg -y -f concat -safe 0 -i list.txt -c copy joined.mp4`. If they differ in format, re-encode instead of `-c copy`.
-2. **Captions:** write `captions.srt` from the plan, then burn them in large and readable for phones, keeping the top and bottom clear of the platform's buttons:
+2. **Captions and the AI label:** write one `captions.ass` file (big bold captions above the platform's bottom buttons, plus a small "AI 生成" box top right for the whole video), then burn it in with `ffmpeg -y -i joined.mp4 -vf "ass=captions.ass" -c:a copy captioned.mp4`. One file avoids font-path escaping problems on Windows.
    ```
-   ffmpeg -y -i joined.mp4 -vf "subtitles=captions.srt:force_style='FontName=<font>,FontSize=16,Bold=1,Outline=3,Alignment=2,MarginV=70',drawtext=fontfile=<fontfile>:text='AI 生成':fontsize=28:fontcolor=white@0.85:box=1:boxcolor=black@0.4:x=w-tw-24:y=24" -c:a copy captioned.mp4
+   [Script Info]
+   ScriptType: v4.00+
+   PlayResX: 1080
+   PlayResY: 1920
+
+   [V4+ Styles]
+   Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+   Style: Cap,<font>,110,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,8,0,2,60,60,380,1
+   Style: AI,<font>,44,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,3,10,0,9,40,40,60,1
+
+   [Events]
+   Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+   Dialogue: 0,0:00:00.00,9:59:59.00,AI,,0,0,0,,AI 生成
+   Dialogue: 0,0:00:00.00,0:00:02.00,Cap,,0,0,0,,<caption 1>
+   Dialogue: 0,0:00:02.00,0:00:05.00,Cap,,0,0,0,,<caption 2>
    ```
-   Fonts with Chinese: Windows `Microsoft JhengHei` (`C:/Windows/Fonts/msjhbd.ttc`), macOS `PingFang TC` (`/System/Library/Fonts/PingFang.ttc`), Linux `Noto Sans CJK TC`. In the filter on Windows, write the font path as `C\:/Windows/Fonts/msjhbd.ttc`.
+   `<font>` with Chinese glyphs: Windows `Microsoft JhengHei`, macOS `PingFang TC`, Linux `Noto Sans CJK TC`. Save the file as UTF-8. Look at one frame afterwards to check the captions are readable and not under the platform's buttons.
 3. **Loudness:** H3-Lite audio is often very loud. Normalise for phones: `ffmpeg -y -i captioned.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 final.mp4`.
 4. **Music:** H3-Lite already adds sound. If the user wants their own music track, mix it under the voice; never pull music from the reference video or random sites.
 
