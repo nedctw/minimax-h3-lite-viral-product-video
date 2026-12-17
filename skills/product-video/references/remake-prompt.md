@@ -52,4 +52,4 @@ non_diegetic_music:
 None. No music at all.
 ```
 
-Result: all four cuts landed within 0.25 s of the original's.
+Result on WaveSpeed (2026-12-18): first take, 8 s, $0.32; the cuts landed at 0.79, 3.0 and 5.5 s, exactly where written, and both lines were spoken correctly.
