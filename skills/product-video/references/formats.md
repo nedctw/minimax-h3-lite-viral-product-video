@@ -1,6 +1,6 @@
 # Five proven formats
 
-Counts come from 647 videos that were the weekly #1 seller video in their category on TikTok Shop across 15 markets (dataset: [Awesome TikTok Shop Video Prompts](https://github.com/Clipcat-ai/awesome-tiktok-shop-video-prompts) by Clipcat, CC BY 4.0; counts computed by this skill's author on 2026-12-18). Half of those videos are 15 s or shorter, so one H3-Lite clip covers them; 80% are 30 s or shorter.
+Counts come from 647 videos that were the weekly #1 seller video in their category on TikTok Shop across 15 markets (dataset: [Awesome TikTok Shop Video Prompts](https://github.com/Clipcat-ai/awesome-tiktok-shop-video-prompts) by Clipcat, CC BY 4.0; counts computed by this skill's author on 2026-12-18). Half of those videos are 15 s or shorter, so one MiniMax H3 Lite clip covers them; 80% are 30 s or shorter.
 
 Most common video types: hands-on demo 38%, review 17%, promo pitch 12%, talking head 8%, lifestyle scene 8%, product close-up 7%. Most common hooks: result first 30%, "POV" situation 25%, pain point 19%, benefit first 9%, curiosity 9%. Presenters: a real person in frame 52%, **hands only 34%**, no person 7%.
 

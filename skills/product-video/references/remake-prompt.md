@@ -1,6 +1,6 @@
-# Remake prompt (H3-Lite)
+# Remake prompt (MiniMax H3 Lite)
 
-H3-Lite follows a long, sectioned English prompt well, and cuts at the times you write. Use this layout for each clip. Spoken lines go inside `<d>…</d>`, word for word, in the target language. Read `prompt-guide.md` for the general rules (one camera move per shot, props held in hands, no text on screen).
+MiniMax H3 Lite follows a long, sectioned English prompt well, and cuts at the times you write. Use this layout for each clip. Spoken lines go inside `<d>…</d>`, word for word, in the target language. Read `prompt-guide.md` for the general rules (one camera move per shot, props held in hands, no text on screen).
 
 ```
 summary:

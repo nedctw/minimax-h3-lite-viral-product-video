@@ -1,72 +1,84 @@
-# H3-Lite Video Skill for Claude Code & Codex
+# MiniMax H3 Lite: a talking product video for $0.32
 
 [繁體中文](README.zh-TW.md)
 
-A free agent skill that lets **Claude Code** or **Codex** make short videos with **MiniMax H3-Lite** — just ask in plain language:
+**MiniMax H3 Lite** makes video clips with sound and spoken lines in one go, and on WaveSpeed it costs **$0.04 per second**. An 8-second talking clip is **$0.32**. A 15-second product video, built with the replay trick below, is also **$0.32**.
 
-> "Make a 5-second vertical video of a lighthouse at dusk, slow push-in."
-> "Animate this photo: ./cat.png, the cat slowly turns its head."
+This repo is a free skill for **Claude Code** or **Codex** that puts that price to work on the job with the most commercial demand: **remaking an overseas viral product-selling video for your own product.** Paste the skill into your AI, give it photos of your product, and it does the rest on your own WaveSpeed key.
 
-The skill uses the official [WaveSpeed CLI](https://github.com/WaveSpeedAI/wavespeed-cli) with **your own API key** (pay-as-you-go, no subscription). It:
+## What it costs compared with other models
 
-- supports **text → video** and **image → video** (optional last frame)
-- **rewrites your idea into an H3-friendly prompt** (structure, camera, no garbled on-screen text) — based on MiniMax's official H3 prompt guide plus real test runs
-- ships **ready-made templates**: product hero shot, product in use, cinematic camera move, short-form B-roll, animate a photo
-- shows the **estimated cost before generating** and waits for your OK
-- **downloads the result** to `./h3-lite-output/` and saves a JSON sidecar with the exact prompt and settings, so anyone can reproduce it
+One 8-second vertical clip with sound and speech, quoted with `wavespeed price` on WaveSpeed on 2026-12-18:
 
-## Cost
+| Model | 8 s clip |
+|---|---|
+| **MiniMax H3 Lite, 768p** | **$0.32** |
+| OpenAI Sora 2, 720p | $0.80 |
+| Google Veo 3.1 Fast, 720p | $0.80 |
+| Kling 2.6 Pro, sound on | about $1.12 |
+| Seedance 2.0, 720p | $1.73 (sale; list $1.92) |
+| Seedance 2.5, 720p | $2.59 (sale; list $2.88) |
 
-H3-Lite on WaveSpeed (list price, checked 2026-12-16):
+MiniMax H3 Lite is about 2.5–3.5× cheaper than Sora 2, Veo 3.1 Fast or Kling, and about 5× cheaper than Seedance 2.0. Seedance is stronger on motion and detail; MiniMax H3 Lite is the one that is good enough for a product video at a fraction of the price.
 
-| Resolution | Price | 5 s clip | 15 s clip |
-|---|---|---|---|
-| 768p | $0.04 / s | $0.20 | $0.60 |
-| 480p | $0.025 / s | $0.125 | $0.375 |
+**Compared with Higgsfield:** Higgsfield sells monthly plans (from $15), and its free plan has no monthly credits. It does not offer MiniMax H3 Lite. On WaveSpeed you pay per clip with no subscription, so trying this costs cents.
 
-Prices can change; the skill always quotes the live price with `wavespeed price` first.
+Prices change. The skill quotes the live price before every generation and waits for your OK.
 
-Real examples with prompts and actual costs: **https://nedc.tw/** *(showcase page coming soon)*
+## The replay trick
+
+Many chart-topping 15-second product videos say everything in the first 7–8 seconds and then play it again. So the skill generates only 8 seconds and builds the replay for free with ffmpeg: 14.9 seconds for $0.32 instead of $0.60.
+
+## What the skill does
+
+1. **Picks a video to remake.** Give it a TikTok, Douyin or Reels link, or let it pick: it searches 647 weekly #1 seller videos from TikTok Shop in 15 markets (the [Awesome TikTok Shop Video Prompts](https://github.com/Clipcat-ai/awesome-tiktok-shop-video-prompts) dataset by Clipcat, CC BY 4.0) and shows you three in your product's category.
+2. **Breaks it down shot by shot:** timing, camera, what each action is for, and the sound.
+3. **Localises it:** new lines written in your language, your currency, settings your customers know. It copies the structure, never the content.
+4. **Asks who appears:** a person described in words, or hands only. No real people.
+5. **Quotes, then generates** with MiniMax H3 Lite through the official [WaveSpeed CLI](https://github.com/WaveSpeedAI/wavespeed-cli).
+6. **Finishes it with ffmpeg:** the replay, a title, jumping captions, a cart arrow, a call to action, an "AI-generated" label, and loudness set for phones.
+
+Tested on 2026-12-18 by remaking a Spanish chart-topping privacy screen protector video: first take, the cuts landed where they were written, both lines were spoken correctly, $0.32 in all. Side-by-side with the original: **https://nedc.tw/** *(page coming soon)*
 
 ## Install
 
-### Option A — one command (any supported agent)
+### Option A: one command
 
 ```bash
-npx skills add nedctw/h3-lite-video-skill
+npx skills add nedctw/minimax-h3-lite-viral-product-video
 ```
 
-### Option B — manual
+### Option B: manual
 
 **Claude Code** (all projects):
 
 ```bash
-git clone https://github.com/nedctw/h3-lite-video-skill
-cp -r h3-lite-video-skill/skills/h3-lite-video ~/.claude/skills/
+git clone https://github.com/nedctw/minimax-h3-lite-viral-product-video
+cp -r minimax-h3-lite-viral-product-video/skills/product-video ~/.claude/skills/
 ```
 
-**Codex** (per project): copy `skills/h3-lite-video` into your project's `.agents/skills/` folder.
+**Codex** (per project): copy `skills/product-video` into your project's `.agents/skills/` folder.
 
-Then start a new session and ask for a video. On first use the skill checks for the WaveSpeed CLI and your API key and walks you through setup.
+Start a new session and say what you want, for example "Remake a viral TikTok Shop video for my phone case". On first use the skill checks for the WaveSpeed CLI, ffmpeg and yt-dlp, and walks you through setup.
 
 ### Requirements
 
-- Node.js 18+ (for `npm install -g @wavespeed/cli`), or the standalone installers the skill offers
+- Node.js 18+ (for `npm install -g @wavespeed/cli`)
+- ffmpeg and yt-dlp
 - A WaveSpeed account with credit
 
 ## Getting a WaveSpeed key
 
-Sign up at **https://wavespeed.ai/?ref=chiajung**, add credit, then run `wavespeed login`.
-
-Then run `wavespeed login` and paste your key into the CLI prompt (never into the chat).
+Sign up at **https://wavespeed.ai/?ref=chiajung**, add credit, then run `wavespeed login` and paste your key into the CLI prompt, never into the chat.
 
 ## Commercial use
 
 Checked 2026-12-16, not legal advice:
 
 - **WaveSpeed terms:** you own your outputs; you must also follow the model provider's terms. Outputs may not be copyrightable, and similar outputs can be generated for others.
-- **MiniMax API terms:** you keep ownership of generated content; commercial use isn't prohibited. If you publish or offer it to the public, **mark it clearly as AI-generated**.
-- H3-Lite is API-only. The regional limits of the open-weights *MiniMax H3 Community License* (excluding the US/EU/UK/KR) apply to self-hosting the open model, not to this API.
+- **MiniMax API terms:** you keep ownership of generated content; commercial use isn't prohibited. If you publish it, **mark it clearly as AI-generated**.
+- MiniMax H3 Lite is API-only. The regional limits of the open-weights *MiniMax H3 Community License* apply to self-hosting that open model, not to this API.
+- Remaking means copying a video's structure and timing. Don't reuse its footage, music, lines or brand, and don't make fake reviews or claims your product can't back up.
 
 Sources: [WaveSpeed Terms](https://wavespeed.ai/terms-of-service) · [MiniMax Open Platform Terms](https://platform.minimax.io/protocol/terms-of-service)
 
@@ -74,11 +86,13 @@ Sources: [WaveSpeed Terms](https://wavespeed.ai/terms-of-service) · [MiniMax Op
 
 - The skill never reads, prints or stores your API key; the CLI keeps it in its own config.
 - Prompts and images are sent to WaveSpeed to generate the video.
-- Don't generate videos of identifiable real people without consent. Label published videos as AI-generated.
+- Don't generate videos of identifiable real people without consent.
 
-## Not affiliated
+## About
 
-This is an independent community project. It is not made, operated or endorsed by WaveSpeedAI or MiniMax. Product names belong to their owners.
+Made by [nedc.tw](https://nedc.tw/), where I write up AI tools I use myself, with real costs and results.
+
+This is an independent project. It is not made, operated or endorsed by WaveSpeedAI, MiniMax or Clipcat. Product names belong to their owners.
 
 ## License
 

@@ -1,39 +1,51 @@
-# H3-Lite 影片 Skill（Claude Code／Codex 用）
+# MiniMax H3 Lite：一支會講話的帶貨影片只要 $0.32
 
 [English](README.md)
 
-一個免費的 agent skill，讓 **Claude Code** 或 **Codex** 用 **MiniMax H3-Lite** 生成短影片，直接用中文說就可以：
+**MiniMax H3 Lite** 一次就能生成有聲音、有台詞的影片，在 WaveSpeed 上每秒只要 **$0.04**。一段 8 秒會講話的影片是 **$0.32**，約新台幣 10 元；用下面的「重播技巧」做成 15 秒帶貨片，一樣是 **$0.32**。
 
-> 「幫我做一支 5 秒的直式影片：黃昏的燈塔，鏡頭慢慢推近。」
-> 「讓這張圖動起來：./cat.png，貓咪慢慢轉頭。」
+這個 repo 是給 **Claude Code** 或 **Codex** 用的免費 Skill，拿這個價格來做商業需求最高的事：**把海外爆款帶貨影片，換成你自己的商品，復刻成在地版。** 把 Skill 貼給你的 AI，給它商品照片，剩下的它會用你自己的 WaveSpeed 金鑰做完。
 
-它透過 WaveSpeed 官方 CLI 呼叫 API，用的是**你自己的 API 金鑰**（用多少付多少，沒有月費）。功能：
+## 跟其他模型比，貴多少？
 
-- **文字轉影片**、**圖片轉影片**（可另外指定最後一格畫面）
-- **自動優化提示詞**：照 MiniMax 官方 H3 提示詞指南和實測經驗改寫（結構、運鏡、避免畫面出現亂碼文字）
-- **內建商用範本**：商品主視覺、商品使用情境、電影運鏡、短影音素材、讓照片動起來
-- **生成前先顯示預估費用**，你同意才開始
-- **自動下載**到 `./h3-lite-output/`，並存一份記錄提示詞和參數的 JSON，任何人都能重現同樣的結果
+一段 8 秒、有聲音和台詞的直式影片，2026-12-18 在 WaveSpeed 上用 `wavespeed price` 查的報價：
 
-## 費用
+| 模型 | 8 秒 |
+|---|---|
+| **MiniMax H3 Lite，768p** | **$0.32** |
+| OpenAI Sora 2，720p | $0.80 |
+| Google Veo 3.1 Fast，720p | $0.80 |
+| Kling 2.6 Pro，開聲音 | 約 $1.12 |
+| Seedance 2.0，720p | $1.73（特價，原價 $1.92） |
+| Seedance 2.5，720p | $2.59（特價，原價 $2.88） |
 
-WaveSpeed 上的 H3-Lite 標價（2026-12-16 查證）：
+MiniMax H3 Lite 比 Sora 2、Veo 3.1 Fast、Kling 便宜約 2.5–3.5 倍，比 Seedance 2.0 便宜約 5 倍。Seedance 的動作和細節比較強；MiniMax H3 Lite 是「拿來做帶貨片夠用、價格只要零頭」的那一個。
 
-| 解析度 | 每秒 | 5 秒 | 15 秒 |
-|---|---|---|---|
-| 768p | $0.04 | $0.20 | $0.60 |
-| 480p | $0.025 | $0.125 | $0.375 |
+**跟 Higgsfield 比：** Higgsfield 是月費方案（最低 $15），免費方案沒有每月額度，而且沒有 MiniMax H3 Lite。WaveSpeed 是用多少付多少、不用訂閱，試做一支只要幾毛錢美金。
 
-價格可能會變；Skill 每次都會先用 `wavespeed price` 查即時報價。
+價格會變。Skill 每次生成前都會先查即時報價，你同意才開始。
 
-實際成品、提示詞和真實花費：**https://nedc.tw/** *（展示頁即將上線）*
+## 重播技巧
+
+很多 15 秒的爆款帶貨片，其實前 7、8 秒就把話講完，後面再重播一次。所以 Skill 只生成 8 秒，重播的部分用免費的 ffmpeg 做：14.9 秒的影片只花 $0.32，不用花 $0.60。
+
+## Skill 會幫你做什麼
+
+1. **挑一支爆款來復刻。** 你可以給 TikTok、抖音或 Reels 連結，也可以讓它挑：它會從 15 國 TikTok Shop 的 647 支週銷售冠軍影片（Clipcat 的 [Awesome TikTok Shop Video Prompts](https://github.com/Clipcat-ai/awesome-tiktok-shop-video-prompts) 資料集，CC BY 4.0）裡，找出同品類的三支給你選。
+2. **逐鏡拆解：** 每個鏡頭的時間、運鏡、動作的用意和聲音。
+3. **在地化：** 台詞用你的語言重寫，價格換成你的幣別，場景換成你的客人熟悉的。只學結構，不抄內容。
+4. **問你誰入鏡：** 用文字描述的虛構人物，或只拍手。不用真人。
+5. **先報價，再生成：** 透過 WaveSpeed 官方 [CLI](https://github.com/WaveSpeedAI/wavespeed-cli) 用 MiniMax H3 Lite 生成。
+6. **用 ffmpeg 後製：** 重播、標題、跳動字幕、購物車箭頭、行動呼籲、「AI 生成」標示，音量也調到適合手機。
+
+2026-12-18 實測：復刻一支西班牙的防窺保護貼爆款，第一次就成功，鏡頭切換落在寫好的時間點，兩句台詞都講對，總共 $0.32。原片和復刻版的並排對照：**https://nedc.tw/** *（頁面即將上線）*
 
 ## 安裝
 
 ### 方法 A：一行指令
 
 ```bash
-npx skills add nedctw/h3-lite-video-skill
+npx skills add nedctw/minimax-h3-lite-viral-product-video
 ```
 
 ### 方法 B：手動
@@ -41,32 +53,32 @@ npx skills add nedctw/h3-lite-video-skill
 **Claude Code**（所有專案都能用）：
 
 ```bash
-git clone https://github.com/nedctw/h3-lite-video-skill
-cp -r h3-lite-video-skill/skills/h3-lite-video ~/.claude/skills/
+git clone https://github.com/nedctw/minimax-h3-lite-viral-product-video
+cp -r minimax-h3-lite-viral-product-video/skills/product-video ~/.claude/skills/
 ```
 
-**Codex**（單一專案）：把 `skills/h3-lite-video` 複製到專案的 `.agents/skills/` 資料夾。
+**Codex**（單一專案）：把 `skills/product-video` 複製到專案的 `.agents/skills/` 資料夾。
 
-裝好後開新的對話，直接說要做什麼影片。第一次使用時，Skill 會檢查有沒有裝 WaveSpeed CLI、有沒有 API 金鑰，並一步步帶你設定。
+開新的對話，直接說你要做什麼，例如「幫我的手機殼復刻一支 TikTok Shop 爆款影片」。第一次使用時，Skill 會檢查 WaveSpeed CLI、ffmpeg 和 yt-dlp，並一步步帶你設定。
 
 ### 需要
 
-- Node.js 18 以上（用來 `npm install -g @wavespeed/cli`），或用 Skill 提供的免 Node 安裝方式
+- Node.js 18 以上（用來 `npm install -g @wavespeed/cli`）
+- ffmpeg 和 yt-dlp
 - 一個有儲值的 WaveSpeed 帳號
 
 ## 取得 WaveSpeed 金鑰
 
-到 **https://wavespeed.ai/?ref=chiajung** 註冊、儲值，再執行 `wavespeed login`。
-
-註冊後執行 `wavespeed login`，把金鑰貼進 CLI 的提示（不要貼到對話裡）。
+到 **https://wavespeed.ai/?ref=chiajung** 註冊、儲值，再執行 `wavespeed login`，把金鑰貼進 CLI 的提示，不要貼到對話裡。
 
 ## 商用授權
 
 2026-12-16 查證，非法律意見：
 
 - **WaveSpeed 條款：** 生成結果歸你所有，但也要遵守模型原廠的條款；AI 生成的內容不一定受著作權保護，別人也可能生成相似的結果。
-- **MiniMax API 條款：** 生成內容的所有權歸你，沒有禁止商用；公開發布或提供給大眾時，**要明顯標示是 AI 生成**。
-- H3-Lite 只能透過 API 使用。開源權重版「MiniMax H3 Community License」排除美國、歐盟、英國、韓國的限制，是針對自己架設開源模型，不適用於這個 API。
+- **MiniMax API 條款：** 生成內容的所有權歸你，沒有禁止商用；公開發布時，**要明顯標示是 AI 生成**。
+- MiniMax H3 Lite 只能透過 API 使用。開源權重版「MiniMax H3 Community License」的地區限制，是針對自己架設那個開源模型，不適用於這個 API。
+- 復刻是學一支影片的結構和節奏。不要沿用原片的畫面、音樂、台詞或品牌，也不要做假評價或商品做不到的宣稱。
 
 來源：[WaveSpeed 條款](https://wavespeed.ai/terms-of-service)・[MiniMax 開放平台條款](https://platform.minimax.io/protocol/terms-of-service)
 
@@ -74,11 +86,13 @@ cp -r h3-lite-video-skill/skills/h3-lite-video ~/.claude/skills/
 
 - Skill 不會讀取、顯示或儲存你的 API 金鑰，金鑰由 CLI 自己保管。
 - 提示詞和圖片會送到 WaveSpeed 生成影片。
-- 不要生成可辨識真人的影片（除非取得本人同意）；公開發布時請標註是 AI 生成。
+- 不要生成可辨識真人的影片（除非取得本人同意）。
 
-## 非官方專案
+## 關於
 
-這是獨立的社群專案，不是 WaveSpeedAI 或 MiniMax 製作、經營或背書的。各產品名稱屬於其所有者。
+由 [nedc.tw](https://nedc.tw/) 製作。我在那裡寫自己真的在用的 AI 工具，附上實際花費和成品。
+
+這是獨立專案，不是 WaveSpeedAI、MiniMax 或 Clipcat 製作、經營或背書的。各產品名稱屬於其所有者。
 
 ## 授權
 

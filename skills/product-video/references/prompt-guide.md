@@ -1,4 +1,4 @@
-# H3-Lite prompt optimisation
+# MiniMax H3 Lite prompt optimisation
 
 Rewrite the user's idea with these rules before quoting the price. Show the user the final prompt.
 
@@ -19,7 +19,7 @@ For a clip with a cut (10–15 s only), write `[Shot 2] At 00:05.000, the camera
 
 ## Rules that raise the success rate
 
-- **No on-screen text.** H3-Lite draws garbled pseudo-text on signs, labels and posters. Ask for plain, unprinted packaging and add captions, prices or logos later in an editor.
+- **No on-screen text.** MiniMax H3 Lite draws garbled pseudo-text on signs, labels and posters. Ask for plain, unprinted packaging and add captions, prices or logos later in an editor.
 - **Attach every prop to a hand or a surface.** "An umbrella slides into frame" gives a floating umbrella; write "a hand holding an umbrella reaches in from the right edge".
 - **One camera move per clip.** Combining orbit + zoom + pan makes the motion messy.
 - **End product shots on a 2-second hold** so the clip can be used as an end card.
@@ -32,7 +32,7 @@ For a clip with a cut (10–15 s only), write `[Shot 2] At 00:05.000, the camera
 
 ## Sound
 
-H3-Lite generates its own audio (ambience, effects, and speech if a line is written). WaveSpeed's H3-Lite endpoints have no switch to turn audio off, so control it in the prompt: end with one sentence for sound (`Sound: quiet cafe ambience and a soft glass clink.`) and one for music with concrete instruments and tempo (`Music: light acoustic guitar at a relaxed tempo.`) or `No music.`
+MiniMax H3 Lite generates its own audio (ambience, effects, and speech if a line is written). WaveSpeed's MiniMax H3 Lite endpoints have no switch to turn audio off, so control it in the prompt: end with one sentence for sound (`Sound: quiet cafe ambience and a soft glass clink.`) and one for music with concrete instruments and tempo (`Music: light acoustic guitar at a relaxed tempo.`) or `No music.`
 
 Spoken line format: `The woman (S1) says in Taiwanese Mandarin, calm and natural: <d>這一瓶，夏天剛剛好。</d>` One short line per clip.
 

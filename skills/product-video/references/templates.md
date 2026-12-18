@@ -1,4 +1,4 @@
-# Commercial prompt templates (H3-Lite, 768p)
+# Commercial prompt templates (MiniMax H3 Lite, 768p)
 
 Fill the `{…}` slots from the user's request, then run the result through the checklist in `prompt-guide.md`. Each template is one clip of 5–10 s with **one subject, one action, one camera move**. Write the final prompt in English (Chinese is fine for spoken lines only).
 
@@ -78,7 +78,7 @@ Optional: pass `last_image` when the user wants the clip to end on a specific fr
 
 ## Spoken lines (optional)
 
-H3-Lite makes its own sound and can speak. Only add a line if the user asks for one:
+MiniMax H3 Lite makes its own sound and can speak. Only add a line if the user asks for one:
 
 ```
 {The woman} (S1) says in {Taiwanese Mandarin | English}, calm and natural: <d>{short line, max ~12 words}</d>

@@ -1,17 +1,17 @@
 ---
 name: product-video
-description: Teach and do the remake of an overseas viral product-selling video (復刻海外爆款帶貨影片) for the user's own product and home market — the same beats, timing and hook as a video that topped TikTok Shop sales in another country, localised into the user's language, currency and everyday settings. Finds a #1-ranked video in the product's category from an open dataset covering 15 markets (or uses a TikTok, Douyin or Reels link the user gives), breaks it down frame by frame, writes a sectioned H3-Lite prompt, generates through the official WaveSpeed CLI on the user's own key (talking, with sound, about 2.5–3.5× cheaper than Sora 2, Veo 3.1 or Kling and about 5× cheaper than Seedance 2.0 for the same length), then adds the title, jumping captions, cart arrow, call to action and AI label with ffmpeg. Use when the user asks for 復刻海外爆款 / 復刻爆款 / 模仿這支爆款 / 帶貨影片 / 帶貨短影音 / 抖音帶貨 / 蝦皮影片 / TikTok Shop 影片 / 商品影片 / product video / UGC ad / remake this viral video.
+description: Teach and do the remake of an overseas viral product-selling video (復刻海外爆款帶貨影片) for the user's own product and home market — the same beats, timing and hook as a video that topped TikTok Shop sales in another country, localised into the user's language, currency and everyday settings. Finds a #1-ranked video in the product's category from an open dataset covering 15 markets (or uses a TikTok, Douyin or Reels link the user gives), breaks it down frame by frame, writes a sectioned MiniMax H3 Lite prompt, generates through the official WaveSpeed CLI on the user's own key (talking, with sound, about 2.5–3.5× cheaper than Sora 2, Veo 3.1 or Kling and about 5× cheaper than Seedance 2.0 for the same length), then adds the title, jumping captions, cart arrow, call to action and AI label with ffmpeg. Use when the user asks for 復刻海外爆款 / 復刻爆款 / 模仿這支爆款 / 帶貨影片 / 帶貨短影音 / 抖音帶貨 / 蝦皮影片 / TikTok Shop 影片 / 商品影片 / product video / UGC ad / remake this viral video.
 ---
 
 # Remake an overseas viral product video (復刻海外爆款帶貨影片)
 
-Take a product-selling video that really sold in another market, study it shot by shot, and remake it for the user's own market as a 9:16 video of 8–30 seconds for the user's product: the same beats and timing, new lines in Taiwanese Mandarin (or another language), the same kind of captions and call to action. Copy the structure, never the content. Generation runs on MiniMax H3-Lite through the official WaveSpeed CLI; the user pays WaveSpeed directly with their own key, and this skill never handles keys or money.
+Take a product-selling video that really sold in another market, study it shot by shot, and remake it for the user's own market as a 9:16 video of 8–30 seconds for the user's product: the same beats and timing, new lines in Taiwanese Mandarin (or another language), the same kind of captions and call to action. Copy the structure, never the content. Generation runs on MiniMax H3 Lite through the official WaveSpeed CLI; the user pays WaveSpeed directly with their own key, and this skill never handles keys or money.
 
 Reply in the user's language. Do one step at a time and wait for the user between steps that need their input.
 
 ## What it costs
 
-H3-Lite image→video, 768p, list price **$0.04 per second** (checked 2026-12-18 with `wavespeed price`): an 8 s clip ≈ $0.32, a 15 s video ≈ $0.60, a 30 s video (two clips) ≈ $1.20. For the comparison with other models see `references/costs.md`. **Pay for the content, not the length:** many chart-topping videos say everything in the first 7–8 s and then replay that part to fill 15 s. Generate only the 8 s ($0.32) and build the replay in post for free (step 7); a 15 s video without replay costs $0.60. Always quote the real price with `wavespeed price` before generating (step 5).
+MiniMax H3 Lite image→video, 768p, list price **$0.04 per second** (checked 2026-12-18 with `wavespeed price`): an 8 s clip ≈ $0.32, a 15 s video ≈ $0.60, a 30 s video (two clips) ≈ $1.20. For the comparison with other models see `references/costs.md`. **Pay for the content, not the length:** many chart-topping videos say everything in the first 7–8 s and then replay that part to fill 15 s. Generate only the 8 s ($0.32) and build the replay in post for free (step 7); a 15 s video without replay costs $0.60. Always quote the real price with `wavespeed price` before generating (step 5).
 
 ## Step 1 — Tools
 
@@ -57,7 +57,7 @@ Use the open dataset *Awesome TikTok Shop Video Prompts* by Clipcat (CC BY 4.0):
 curl -L -o viral.jsonl https://raw.githubusercontent.com/Clipcat-ai/awesome-tiktok-shop-video-prompts/main/data/prompts.jsonl
 ```
 
-Each line is one video with `category` (e.g. `phones-electronics`, `kitchenware`, `beauty-personal-care`, `home-supplies`), `duration_sec`, `video_type`, `hook`, `presenter` (`real-person`, `hands-only`, `no-person`), `voiceover`, `hook_line` (English), `pain_point` and `source` (the TikTok link). Filter for the user's category, 15 s or shorter (one H3-Lite clip), and prefer `hands-only` or `no-person` (no face to keep consistent). Show 3 candidates: link, length, type, hook and the opening line in the user's language. The user opens the links and picks one. Credit the dataset if the user publishes the analysis. If nothing fits, use one of the five beat templates in `references/formats.md` instead of a video, and skip step 4's breakdown.
+Each line is one video with `category` (e.g. `phones-electronics`, `kitchenware`, `beauty-personal-care`, `home-supplies`), `duration_sec`, `video_type`, `hook`, `presenter` (`real-person`, `hands-only`, `no-person`), `voiceover`, `hook_line` (English), `pain_point` and `source` (the TikTok link). Filter for the user's category, 15 s or shorter (one MiniMax H3 Lite clip), and prefer `hands-only` or `no-person` (no face to keep consistent). Show 3 candidates: link, length, type, hook and the opening line in the user's language. The user opens the links and picks one. Credit the dataset if the user publishes the analysis. If nothing fits, use one of the five beat templates in `references/formats.md` instead of a video, and skip step 4's breakdown.
 
 ## Step 4 — Break it down shot by shot
 
@@ -67,7 +67,7 @@ Then map every row to the user's product and market: same beat, same timing, a n
 
 Write the prompt with `references/remake-prompt.md`: one sectioned prompt per clip, a `[Shot N] At 00:0X.000` line per beat, spoken lines word for word.
 
-**First frame.** H3-Lite on WaveSpeed takes one picture as the first frame (no extra reference pictures, no voice reference), so the first frame decides how the product looks:
+**First frame.** MiniMax H3 Lite on WaveSpeed takes one picture as the first frame (no extra reference pictures, no voice reference), so the first frame decides how the product looks:
 
 - Shot 1 is the product itself: use the product photo, made 9:16 without stretching:
   ```
@@ -138,8 +138,8 @@ It uploads the image and waits (usually under a minute). Look at frames of every
    ```
    **If the original replays its first half** (common in short TikTok Shop videos, to fill 15 s), do the same in the same command: `-filter_complex "[0:v]trim=0:<A>,setpts=PTS-STARTPTS[a];[0:v]trim=0:<R>,setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1,scale=1080:1920,ass=post.ass[v];[0:a]atrim=0:<A>,asetpts=PTS-STARTPTS,apad=whole_dur=<A+R>[aud]" -map "[v]" -map "[aud]" -c:v libx264 -crf 18 -c:a aac captioned.mp4`, where `<A>` is where the voice ends and `<R>` the length replayed; music (item 4) then fills the quiet replay.
    Look at a frame during the captions and one during the call to action: readable, not under the platform's buttons.
-3. **Loudness:** H3-Lite audio is often very loud. Normalise for phones: `ffmpeg -y -i captioned.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 final.mp4`.
-4. **Music:** the prompt asks H3-Lite for no music, so the voice stays clean. If the original has music, ask the user for a track they have the rights to (or the platform's own music library when posting) and mix it under the voice, as loud as the original has it; never pull music from the reference video or random sites. Normalise loudness after mixing.
+3. **Loudness:** MiniMax H3 Lite audio is often very loud. Normalise for phones: `ffmpeg -y -i captioned.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 final.mp4`.
+4. **Music:** the prompt asks MiniMax H3 Lite for no music, so the voice stays clean. If the original has music, ask the user for a track they have the rights to (or the platform's own music library when posting) and mix it under the voice, as loud as the original has it; never pull music from the reference video or random sites. Normalise loudness after mixing.
 
 ## Step 8 — Hand over
 
