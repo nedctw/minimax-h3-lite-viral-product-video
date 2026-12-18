@@ -38,7 +38,7 @@ Many chart-topping 15-second product videos say everything in the first 7–8 se
 5. **Quotes, then generates** with MiniMax H3 Lite through the official [WaveSpeed CLI](https://github.com/WaveSpeedAI/wavespeed-cli).
 6. **Finishes it with ffmpeg:** the replay, a title, jumping captions, a cart arrow, a call to action, an "AI-generated" label, and loudness set for phones.
 
-Tested on 2026-12-18 by remaking a Spanish chart-topping privacy screen protector video: first take, the cuts landed where they were written, both lines were spoken correctly, $0.32 in all. Side-by-side with the original: **https://nedc.tw/** *(page coming soon)*
+Tested on 2026-12-18 by remaking a Spanish chart-topping privacy screen protector video: first take, the cuts landed where they were written, both lines were spoken correctly, $0.32 in all. Side-by-side with the original: **https://nedc.tw/notes/minimax-h3-lite-product-video/**
 
 ## Install
 

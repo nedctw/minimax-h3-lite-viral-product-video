@@ -38,7 +38,7 @@ MiniMax H3 Lite 比 Sora 2、Veo 3.1 Fast、Kling 便宜約 2.5–3.5 倍，比 
 5. **先報價，再生成：** 透過 WaveSpeed 官方 [CLI](https://github.com/WaveSpeedAI/wavespeed-cli) 用 MiniMax H3 Lite 生成。
 6. **用 ffmpeg 後製：** 重播、標題、跳動字幕、購物車箭頭、行動呼籲、「AI 生成」標示，音量也調到適合手機。
 
-2026-12-18 實測：復刻一支西班牙的防窺保護貼爆款，第一次就成功，鏡頭切換落在寫好的時間點，兩句台詞都講對，總共 $0.32。原片和復刻版的並排對照：**https://nedc.tw/** *（頁面即將上線）*
+2026-12-18 實測：復刻一支西班牙的防窺保護貼爆款，第一次就成功，鏡頭切換落在寫好的時間點，兩句台詞都講對，總共 $0.32。原片和復刻版的並排對照：**https://nedc.tw/notes/minimax-h3-lite-product-video/**
 
 ## 安裝
 
