@@ -42,6 +42,12 @@ Tested on 2026-12-18 by remaking a Spanish chart-topping privacy screen protecto
 
 ## Install
 
+### Easiest: paste one sentence into your AI
+
+In Claude Code or Codex, paste:
+
+> Read https://nedc.tw/skill/minimax-h3-lite and follow it step by step to remake an overseas viral product video for my own product with MiniMax H3 Lite (I'll give you photos).
+
 ### Option A: one command
 
 ```bash
