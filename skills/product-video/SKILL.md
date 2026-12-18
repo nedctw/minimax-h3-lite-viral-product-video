@@ -30,7 +30,7 @@ Run `wavespeed status`. If no key is set:
 1. Ask whether they already have a WaveSpeed account.
 2. **New to WaveSpeed:** show this message, translated into the user's language:
    > You need a WaveSpeed account with some credit (pay-as-you-go, no subscription).
-   > Sign up here (referral link): https://wavespeed.ai/?ref=chiajung
+   > Sign up here (referral link): https://nedc.tw/go/wavespeed
 3. Then they run `wavespeed login` themselves: it opens the access-key page, they click Create key, copy it and paste it into the CLI prompt. Or they set the `WAVESPEED_API_KEY` environment variable.
 
 Never ask the user to paste the key into the chat, never print it, never write it into a project file. Re-run `wavespeed status` to confirm.
