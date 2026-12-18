@@ -46,7 +46,7 @@ MiniMax H3 Lite 比 Sora 2、Veo 3.1 Fast、Kling 便宜約 2.5–3.5 倍，比 
 
 在 Claude Code 或 Codex 裡貼上：
 
-> 請讀 https://nedc.tw/skill/minimax-h3-lite ，照裡面的步驟帶我用 MiniMax H3 Lite 復刻一支海外爆款帶貨影片，商品是我的（我會給你照片）。
+> 請讀 https://nedc.tw/skill/minimax-h3-lite （原始碼公開在 github.com/nedctw/minimax-h3-lite-viral-product-video），照裡面的步驟帶我用 MiniMax H3 Lite 復刻一支海外爆款帶貨影片，商品是我的（我會給你照片）。
 
 ### 方法 A：一行指令
 
