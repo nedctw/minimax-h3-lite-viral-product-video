@@ -1,10 +1,10 @@
-# MiniMax H3 Lite：一支會講話的帶貨影片只要 $0.32
+# MiniMax H3 Lite：AI 影片生成，一支會講話的商品短影音只要 $0.32
 
 [English](README.md)
 
-**MiniMax H3 Lite** 一次就能生成有聲音、有台詞的影片，在 WaveSpeed 上每秒只要 **$0.04**。一段 8 秒會講話的影片是 **$0.32**，約新台幣 10 元；用下面的「重播技巧」做成 15 秒帶貨片，一樣是 **$0.32**。
+**MiniMax H3 Lite** 一次就能生成有聲音、有台詞的影片，在 WaveSpeed 上每秒只要 **$0.04**。一段 8 秒會講話的影片是 **$0.32**，約新台幣 10 元；用下面的「重播技巧」做成 15 秒的商品短影音，一樣是 **$0.32**。
 
-這個 repo 是給 **Claude Code** 或 **Codex** 用的免費 Skill，拿這個價格來做商業需求最高的事：**把海外爆款帶貨影片，換成你自己的商品，復刻成在地版。** 把 Skill 貼給你的 AI，給它商品照片，剩下的它會用你自己的 WaveSpeed 金鑰做完。
+這個 repo 是給 **Claude Code** 或 **Codex** 用的免費 Skill，拿這個價格來做商業需求最高的事：**照一支海外爆款商品影片的結構，換成你自己的商品，做成蝦皮、TikTok、IG 用的在地版短影音。** 把 Skill 貼給你的 AI，給它商品照片，剩下的它會用你自己的 WaveSpeed 金鑰做完。
 
 ## 跟其他模型比，貴多少？
 
@@ -19,7 +19,7 @@
 | Seedance 2.0，720p | $1.73（特價，原價 $1.92） |
 | Seedance 2.5，720p | $2.59（特價，原價 $2.88） |
 
-MiniMax H3 Lite 比 Sora 2、Veo 3.1 Fast、Kling 便宜約 2.5–3.5 倍，比 Seedance 2.0 便宜約 5 倍。Seedance 的動作和細節比較強；MiniMax H3 Lite 是「拿來做帶貨片夠用、價格只要零頭」的那一個。
+MiniMax H3 Lite 比 Sora 2、Veo 3.1 Fast、Kling 便宜約 2.5–3.5 倍，比 Seedance 2.0 便宜約 5 倍。Seedance 的動作和細節比較強；MiniMax H3 Lite 是「拿來做商品短影音夠用、價格只要零頭」的那一個。
 
 **跟 Higgsfield 比：** Higgsfield 是月費方案（最低 $15），免費方案沒有每月額度，而且沒有 MiniMax H3 Lite。WaveSpeed 是用多少付多少、不用訂閱，試做一支只要幾毛錢美金。
 
@@ -27,7 +27,7 @@ MiniMax H3 Lite 比 Sora 2、Veo 3.1 Fast、Kling 便宜約 2.5–3.5 倍，比 
 
 ## 重播技巧
 
-很多 15 秒的爆款帶貨片，其實前 7、8 秒就把話講完，後面再重播一次。所以 Skill 只生成 8 秒，重播的部分用免費的 ffmpeg 做：14.9 秒的影片只花 $0.32，不用花 $0.60。
+很多 15 秒的爆款商品影片，其實前 7、8 秒就把話講完，後面再重播一次。所以 Skill 只生成 8 秒，重播的部分用免費的 ffmpeg 做：14.9 秒的影片只花 $0.32，不用花 $0.60。
 
 ## Skill 會幫你做什麼
 
@@ -46,7 +46,7 @@ MiniMax H3 Lite 比 Sora 2、Veo 3.1 Fast、Kling 便宜約 2.5–3.5 倍，比 
 
 在 Claude Code 或 Codex 裡貼上：
 
-> 請讀 https://nedc.tw/skill/minimax-h3-lite （原始碼公開在 github.com/nedctw/minimax-h3-lite-viral-product-video），照裡面的步驟帶我用 MiniMax H3 Lite 復刻一支海外爆款帶貨影片，商品是我的（我會給你照片）。
+> 請讀 https://nedc.tw/skill/minimax-h3-lite （原始碼公開在 github.com/nedctw/minimax-h3-lite-viral-product-video），照裡面的步驟帶我用 MiniMax H3 Lite 照一支海外爆款影片，做我自己商品的短影音（我會給你照片）。
 
 ### 方法 A：一行指令
 
